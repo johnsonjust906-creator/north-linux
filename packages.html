@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packages · North Linux</title>
+<meta name="description" content="Explore North Linux desktop packages, Standard pack, Gamepack and SouthStore.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "North Sans"; src: url(fonts/NorthSans-Regular.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "North Sans"; font-weight: 500; src: url(fonts/NorthSans-Medium.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "North Display"; src: url(fonts/NorthDisplay.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "North Mono"; src: url(fonts/NorthMono-Regular.woff2) format("woff2"); font-display: swap; }
+:root { color-scheme: light dark; --paper: #fff; --ink: #10202f; --soft: #4a5b69; --line: #c9d3da; --pale: #f2f6f8; --night: #0b1726; --teal: #0b6f6c; --link: #0a5fa8; }
+@media (prefers-color-scheme: dark) { :root { --paper: #0a121d; --ink: #e4eff6; --soft: #a3b7c6; --line: #2a3c4e; --pale: #121f2e; --night: #060c15; --teal: #0d7a76; --link: #74c7ff; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.6 "North Sans", system-ui, sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 3px solid #2a9fd6; outline-offset: 2px; }
+.wrap { max-width: 80rem; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2rem); }
+.top { background: var(--night); color: white; }
+.top .wrap, .top nav { display: flex; flex-wrap: wrap; align-items: center; }
+.top .wrap { gap: .5rem 1.5rem; }
+.top a { color: white; display: flex; align-items: center; padding: .8rem .7rem; }
+.top a:hover, .top a[aria-current] { background: #1a2c41; text-decoration: none; }
+.top .name { gap: .6rem; padding-left: 0; font: 400 1.15rem "North Display", sans-serif; letter-spacing: .04em; }
+.name img { width: 1.7rem; }
+.intro { padding: clamp(2.5rem, 6vw, 5rem) 0 2rem; }
+h1, h2, h3 { margin: 0; font-weight: 400; line-height: 1.2; }
+h1 { font-size: clamp(2.3rem, 5vw, 3.7rem); }
+h2 { font-size: clamp(1.6rem, 2.8vw, 2.25rem); }
+h3 { font-size: 1.3rem; font-weight: 500; }
+p { margin: .75rem 0 0; max-width: 65ch; }
+.intro p { font-size: 1.15rem; color: var(--soft); }
+.search { margin-top: 1.5rem; max-width: 34rem; }
+label { display: block; font-weight: 500; }
+input { width: 100%; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: 3px; background: var(--paper); color: var(--ink); font: inherit; }
+#count { color: var(--soft); font-size: .9rem; }
+section { padding: 1.5rem 0 3rem; border-top: 1px solid var(--line); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; margin-top: 1.25rem; }
+article { background: var(--pale); border-left: 3px solid var(--teal); padding: 1.25rem; }
+article p, li { color: var(--soft); }
+ul { margin: .8rem 0 0; padding-left: 1.3rem; }
+code { font: 400 .94em "North Mono", ui-monospace, monospace; overflow-wrap: anywhere; }
+footer { background: var(--pale); color: var(--soft); padding: 2rem 0; }
+@media (max-width: 40rem) { .top .wrap { gap: 0; } .top nav { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="index.html"><img src="img/icon.svg" alt="">North Linux</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#why">Why North</a>
+      <a href="index.html#desktop">Desktop</a>
+      <a href="packages.html" aria-current="page">Packages</a>
+      <a href="index.html#builder">Builder</a>
+      <a href="index.html#wallpapers">Wallpapers</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1>North Linux packages</h1>
+    <p>Explore desktop components, application packs and SouthStore. Choose the apps you want from the desktop.</p>
+    <div class="search">
+      <label for="search">Search packages</label>
+      <input type="search" id="search" placeholder="Try Gamepack or Firefox">
+      <p id="count" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <section aria-labelledby="packs-heading">
+    <h2 id="packs-heading">Application packs</h2>
+    <div class="cards">
+      <article data-package>
+        <h3>Standard pack</h3>
+        <p>Everyday browsers, assistants and dictation.</p>
+        <ul><li>Helium</li><li>ChatGPT</li><li>Claude</li><li>Handy</li><li>Firefox</li></ul>
+        <p>Optional games include SuperTuxKart, KPatience and KMines.</p>
+        <p>Open SouthStore and choose Standard pack under Packs.</p>
+      </article>
+      <article data-package>
+        <h3>Gamepack</h3>
+        <p>Steam, Chrome and North's window and pointer motion blur.</p>
+        <p>Choose optional Roblox through Sober, Minecraft and Firefox in SouthStore. Sober is a community project.</p>
+        <p>Open SouthStore and choose Gamepack under Packs.</p>
+      </article>
+      <article data-package>
+        <h3>SouthStore</h3>
+        <p>Search North and Debian desktop apps, install them with one click, and choose an application pack.</p>
+        <p>Package name <code>south-store</code></p>
+      </article>
+    </div>
+  </section>
+  <section aria-labelledby="desktop-heading">
+    <h2 id="desktop-heading">Desktop components</h2>
+    <div class="cards">
+      <article data-package><h3>North Desktop</h3><p>The Plasma look, startup artwork and North Linux Center.</p><p><code>north-desktop</code></p></article>
+      <article data-package><h3>Fonts and UI</h3><p>Shared North fonts and window styling for desktop apps.</p><p><code>north-fonts</code> · <code>north-ui</code></p></article>
+      <article data-package><h3>North Builder</h3><p>Tools for creating and switching desktop themes.</p><p><code>north-builder</code></p></article>
+      <article data-package><h3>North Editor</h3><p>A small editor with tabs and folders.</p><p><code>north-editor</code></p></article>
+      <article data-package><h3>North Tasks</h3><p>Quick access to the task manager.</p><p><code>north-tasks</code></p></article>
+      <article data-package><h3>North Motion</h3><p>Window and pointer motion blur, included in Gamepack.</p><p><code>north-motion</code></p></article>
+    </div>
+  </section>
+  <p id="empty" hidden>No packages match. Try another search.</p>
+</main>
+<footer><div class="wrap"><a href="index.html">Back to North Linux</a></div></footer>
+<script>
+const search = document.getElementById("search");
+const cards = Array.from(document.querySelectorAll("[data-package]"));
+function filterPackages() {
+  const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  let visible = 0;
+  for (const card of cards) {
+    const text = card.textContent.toLowerCase();
+    card.hidden = !words.every(word => text.includes(word));
+    if (!card.hidden) visible++;
+  }
+  for (const section of document.querySelectorAll("main section")) {
+    section.hidden = !section.querySelector("[data-package]:not([hidden])");
+  }
+  document.getElementById("count").textContent = words.length ? visible + " matching packages" : "";
+  document.getElementById("empty").hidden = visible !== 0;
+}
+search.addEventListener("input", filterPackages);
+</script>
+</body>
+</html>
