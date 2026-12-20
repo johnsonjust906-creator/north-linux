@@ -1,28 +1,11 @@
-North Linux
-Copyright (c) 2026 CHILLY. All rights reserved.
+All Rights Reserved
 
-1. What this covers
-The North Linux name, logo, icons, wallpapers, boot and startup artwork,
-cursors, website, documentation and everything else in this project that
-section 3 does not list.
+Copyright (c) 2026 CHILLY
 
-2. What you may do
-You may install and use official North Linux releases and packages on your own
-computers. Without written permission from CHILLY you may not copy, change,
-publish, sell or pass on the parts that section 1 covers.
-
-3. Parts under other licences
-These licences give you more rights, and nothing in section 2 limits them.
-- North Display, North Sans and North Mono: SIL Open Font License 1.1. The
-  licence texts are next to the fonts.
-- North Center, North Editor, North Shield, North Tools, North USB, North Updates and
-  north_ui.py: GNU General Public License, version 3 or later. They use PyQt5
-  and QScintilla.
-- The KWin and Plasma add-ons whose metadata says so, the window preview
-  (outline.qml) and the window switcher (WindowSwitcher.qml): GNU General
-  Public License, version 2 or later.
-- Debian, KDE, ClamAV, USBGuard and all other included software: the
-  licences of their owners, in /usr/share/doc on the installed system.
-
-4. No warranty
-North Linux comes without any warranty, as far as the law allows.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
