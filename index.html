@@ -11,10 +11,11 @@
 @font-face { font-family: "North Sans"; src: url(fonts/NorthSans-Regular.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "North Sans"; font-weight: 500; src: url(fonts/NorthSans-Medium.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "North Mono"; src: url(fonts/NorthMono-Regular.woff2) format("woff2"); font-display: swap; }
-:root { --ink: #10202f; --soft: #4a5b69; --line: #c9d3da; --pale: #f2f6f8; --night: #0b1726; --teal: #0b6f6c; --link: #0a5fa8; }
+:root { color-scheme: light dark; --paper: #fff; --ink: #10202f; --soft: #4a5b69; --line: #c9d3da; --pale: #f2f6f8; --key: #fff; --key-on: #e3ebef; --key-line: #8699a6; --night: #0b1726; --teal: #0b6f6c; --link: #0a5fa8; }
+@media (prefers-color-scheme: dark) { :root { --paper: #0a121d; --ink: #e4eff6; --soft: #a3b7c6; --line: #2a3c4e; --pale: #121f2e; --key: #1c2e42; --key-on: #274059; --key-line: #58718a; --night: #060c15; --teal: #0d7a76; --link: #74c7ff; } }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
-body { margin: 0; background: #fff; color: var(--ink); font: 400 1rem/1.6 "North Sans", system-ui, sans-serif; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.6 "North Sans", system-ui, sans-serif; }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 :focus-visible { outline: 3px solid #2a9fd6; outline-offset: 2px; }
@@ -58,8 +59,8 @@ figcaption { margin-top: .6rem; color: var(--soft); }
 
 .run { position: relative; background: var(--pale); border-left: 3px solid var(--teal); }
 pre { margin: 0; padding: 1rem 5.5rem 1rem 1.1rem; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 .92rem/1.75 "North Mono", ui-monospace, monospace; }
-button { position: absolute; top: .6rem; right: .6rem; padding: .3rem .8rem; border: 1px solid #8699a6; border-radius: 2px; background: #fff; color: var(--ink); font: 400 .9rem "North Sans", sans-serif; cursor: pointer; }
-button:hover { background: #e3ebef; }
+button { position: absolute; top: .6rem; right: .6rem; padding: .3rem .8rem; border: 1px solid var(--key-line); border-radius: 2px; background: var(--key); color: var(--ink); font: 400 .9rem "North Sans", sans-serif; cursor: pointer; }
+button:hover { background: var(--key-on); }
 code { font-family: "North Mono", monospace; font-size: .94em; }
 dl { margin: 1.8rem 0 0; }
 dl div { display: grid; grid-template-columns: 11rem 1fr; gap: .2rem 1.5rem; padding: .7rem 0; border-top: 1px solid var(--line); }
