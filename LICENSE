@@ -1,11 +1,56 @@
+North Linux
 All Rights Reserved
 
 Copyright (c) 2026 CHILLY
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
+1. Original North Linux material
+
+This notice applies to original North Linux material owned by CHILLY that
+has not been released under a separate license. It may include original
+artwork, logos, wallpapers, icons, documentation, scripts, configuration
+files and standalone applications.
+
+Except where permitted by applicable law or a separate license, you may
+not copy, modify, redistribute, sell or create derivative works from this
+material without prior written permission from CHILLY.
+
+Existing license grants remain in effect. Material identified as GPL,
+OFL or otherwise separately licensed retains its stated terms. This notice
+does not change the rights granted by those licenses.
+
+2. Third-party software and assets
+
+North Linux includes software and assets from third parties, including
+Debian and KDE components. Each component remains subject to its own
+license and copyright notices. This includes the Linux kernel, system
+utilities, libraries, applications, fonts and themes.
+
+See THIRD-PARTY.txt and the individual package notices. Installed Debian
+package copyright notices are normally in /usr/share/doc/<package>/copyright.
+Additional license texts may be found in /usr/share/common-licenses/.
+Third-party rights are unaffected by Section 1.
+
+3. Corresponding source
+
+For components distributed under licenses that require corresponding
+source, the distributor must provide it through a method permitted by
+the applicable license. See SOURCE-OFFER.txt for release-specific source
+information. This notice does not replace those obligations.
+
+4. Names and trademarks
+
+North Linux branding may be protected by trademark law. This notice
+does not grant trademark rights. Third-party names and marks belong to
+their respective owners.
+
+North Linux is an independent project and is not made, sponsored or
+endorsed by Debian or KDE.
+
+5. Warranty
+
+To the extent permitted by applicable law, original North Linux material
+is provided "AS IS", without warranties of any kind, express or implied,
+including warranties of merchantability, fitness for a particular
+purpose and noninfringement. Third-party components remain subject to
+their own warranty terms. Nothing here limits rights that cannot legally
+be excluded.
