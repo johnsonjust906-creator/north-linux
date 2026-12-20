@@ -4,27 +4,27 @@ Hash: SHA512
 Architectures: amd64
 Codename: stable
 Components: main
-Date: Sun, 20 Dec 2026 06:49:31 +0000
+Date: Sun, 20 Dec 2026 07:34:49 +0000
 Label: North Linux
 Origin: North Linux
 Suite: stable
 MD5Sum:
- 84bddaf8f3de4cf48439b839a8a095a8             8799 main/binary-amd64/Packages
- 696381ae4700d1344e4794c96e4e0194             3653 main/binary-amd64/Packages.gz
+ efde7a233f65143ef9495834ff258df1            10717 main/binary-amd64/Packages
+ 75b8095c70023990e28d4935ef9a59bb             4496 main/binary-amd64/Packages.gz
 SHA1:
- c28c763c79621b200794e61911705cc85a3b1302             8799 main/binary-amd64/Packages
- bc397aa03a09c6f3054cf8b88369da78e37b953a             3653 main/binary-amd64/Packages.gz
+ 120f463eab078d1d306f3372796ca8ca33fae36d            10717 main/binary-amd64/Packages
+ c230fcb2a88059af32ecdce619047718d906259b             4496 main/binary-amd64/Packages.gz
 SHA256:
- 325d8f4f3dd482e500070bcf2ef47cb1e0eb3f073fb362f77e8b09fe620c11f2             8799 main/binary-amd64/Packages
- fefe108c90b73beae6eb3c9a1c1b8cf4b5f2686a4dda0746fc323130a991bbd8             3653 main/binary-amd64/Packages.gz
+ d52d18a6830d741459993bea5ef68267324e22eea979678e1d1b8bfe0cefbd19            10717 main/binary-amd64/Packages
+ 1d45366b88e217227451388438ad5fc9f4573b55e66b89b2cf35b62b2a2f650f             4496 main/binary-amd64/Packages.gz
 SHA512:
- b70e210c2ec494c9f1872007e4581ca51c8234e8f3f7f5d783415e317464d3a72ccbaefc1bc5253b6bc8c36372da06ad84027f5272b4612ea36e18106d6024fc             8799 main/binary-amd64/Packages
- ee536c36f4c4d1f360a9d3ac949c61deeaf485eebe047bbd2b493b8fa95bf86b8696192ce93d5e4cb7618ba2025580b72a7659a3ec9babdf9c36ca1ced24d4a0             3653 main/binary-amd64/Packages.gz
+ ce87ccd7bee9fea79429e8f389f7b711ee5e3c87a9acfce24d5cff680fd80a88848439578b2f3896e31a5d14d03b874f74ed0c5561adb04b0c6666b8e7e67df2            10717 main/binary-amd64/Packages
+ 4c605761fdf701ad14abdd5da455f48cbbf9b9b9a686b20e163fa612fdb2a81fb7c5b178993f8c35ecefb105a36b4f8302ed224a844c5953d72eb172b6250bbe             4496 main/binary-amd64/Packages.gz
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQSZaHNu4dI/dMxudrOEDqFDD+8dEAUCayd6ewAKCRCEDqFDD+8d
-ELxIAP48GVdpsSdZmj6S34S6ui/CP1XZShJXYuFug36mlQTHgQEAizkQYJ9tkeZw
-HVWt51DwzeXfhabW/VlGVO4Kjndv9gw=
-=2ofH
+iHUEARYKAB0WIQSZaHNu4dI/dMxudrOEDqFDD+8dEAUCayeFGgAKCRCEDqFDD+8d
+EF9LAP47ymdhatFTFWWupv7BxQQwSukBaA8qqkOkLBpbie2FUQEAp9zuWbkOlJ38
+v7fhdR5926cg7DmSQsOTbh3BRoEgrwI=
+=IkZy
 -----END PGP SIGNATURE-----

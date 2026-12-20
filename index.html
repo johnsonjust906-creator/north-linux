@@ -4,128 +4,209 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>North Linux</title>
-<meta name="description" content="A Debian 12 desktop drawn around one polar night, and the packages that keep it up to date.">
+<meta name="description" content="A Debian 12 system with its own look, privacy tools and security tools.">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <style>
 @font-face { font-family: "North Display"; src: url(fonts/NorthDisplay.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "North Sans"; src: url(fonts/NorthSans-Regular.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "North Sans"; font-weight: 500; src: url(fonts/NorthSans-Medium.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "North Mono"; src: url(fonts/NorthMono-Regular.woff2) format("woff2"); font-display: swap; }
-:root { --ground: #070f1c; --slope: #0e2032; --mist: #9db4c6; --snow: #e4f3fb; --ice: #60dcff; --teal: #54d5c8; --violet: #9885ff; --side: clamp(1.25rem, 7vw, 7rem); }
+:root { --ink: #10202f; --soft: #4a5b69; --line: #c9d3da; --pale: #f2f6f8; --night: #0b1726; --teal: #0b6f6c; --link: #0a5fa8; }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--ground); color: var(--snow); font: 400 1.0625rem/1.6 "North Sans", system-ui, sans-serif; }
-a { color: var(--ice); }
-:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
-h1, h2 { font-family: "North Display", "North Sans", sans-serif; font-weight: 400; line-height: 1.1; margin: 0; }
-h2 { font-size: clamp(1.8rem, 4vw, 2.9rem); }
-p { max-width: 62ch; margin: .9rem 0 0; }
-.quiet { color: var(--mist); }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1rem/1.6 "North Sans", system-ui, sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 3px solid #2a9fd6; outline-offset: 2px; }
+.wrap { max-width: 80rem; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2rem); }
+h1, h2, h3 { margin: 0; font-weight: 400; line-height: 1.2; }
+h1 { font-size: clamp(2.3rem, 5vw, 3.7rem); line-height: 1.1; letter-spacing: -.01em; }
+h2 { font-size: clamp(1.6rem, 2.8vw, 2.25rem); }
+h3 { font-size: 1.2rem; font-weight: 500; }
+p { margin: .75rem 0 0; max-width: 60ch; }
+img { display: block; width: 100%; height: auto; }
 
-/* Hero: the boot menu, which is also the page's navigation. */
-header { min-height: 100svh; padding: clamp(2.5rem, 13vh, 8rem) var(--side) 24vh; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(transparent 72%, var(--ground)), url(img/sky.jpg) 72% 50% / cover; }
-h1 { font-size: clamp(2.7rem, 8vw, 6.4rem); letter-spacing: .04em; }
-header p { font-size: 1.2rem; max-width: 34ch; }
-.menu { list-style: none; margin: 2.4rem 0 0; padding: 0; width: min(27rem, 100%); }
-.menu a { display: flex; align-items: center; gap: .95rem; padding: .62rem 1rem; border: 1.5px solid transparent; border-radius: 12px; color: var(--snow); text-decoration: none; }
-.menu a::before { content: ""; width: .6rem; height: .6rem; rotate: 45deg; border: 2px solid var(--gem); flex: none; }
-.menu li:nth-child(1) { --gem: var(--ice); } .menu li:nth-child(2) { --gem: var(--violet); } .menu li:nth-child(3) { --gem: var(--teal); } .menu li:nth-child(4) { --gem: var(--mist); }
-.menu a.on { background: rgb(84 213 200 / .2); border-color: var(--teal); }
-.menu a.on::before { background: var(--gem); }
+.top { position: sticky; top: 0; z-index: 1; background: var(--night); color: #fff; }
+.top .wrap { display: flex; align-items: stretch; gap: 1.5rem; }
+.top a { color: #fff; display: flex; align-items: center; padding: .8rem .7rem; white-space: nowrap; }
+.top a:hover { background: #1a2c41; text-decoration: none; }
+.top .name { gap: .6rem; padding-left: 0; font: 400 1.15rem "North Display", sans-serif; letter-spacing: .04em; }
+.top .name:hover { background: none; }
+.top .name img { width: 1.7rem; }
+.top nav { display: flex; overflow-x: auto; }
 
-section { padding: clamp(3.5rem, 9vw, 7rem) var(--side) 0; }
+.hero { padding: clamp(2.5rem, 6vw, 5rem) 0; }
+.hero .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.hero p { font-size: 1.15rem; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.8rem; }
+.button { display: inline-block; padding: .6rem 1.3rem; background: var(--teal); color: #fff; border-radius: 2px; }
+.button:hover { background: #085754; text-decoration: none; }
+
+.band { background: linear-gradient(90deg, rgb(7 15 28 / .82), rgb(7 15 28 / .2)), url(img/sky.jpg) 60% 24% / cover; color: #fff; padding: clamp(3rem, 7vw, 6rem) 0; }
+.band p { font-size: 1.1rem; }
+
+.row { padding: 0 0 clamp(3rem, 6vw, 5rem); }
+.row > .wrap > .split { border-top: 1px solid var(--line); padding-top: 1.5rem; display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem clamp(1.5rem, 4vw, 3rem); }
+.first { padding-top: clamp(3rem, 6vw, 5rem); }
+.split > * { min-width: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem; }
+.cards p { color: var(--soft); }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.papers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
 figure { margin: 0; }
-img { display: block; width: 100%; height: auto; border-radius: 10px; }
-figcaption { margin-top: .7rem; color: var(--mist); }
-.shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem clamp(1rem, 2.5vw, 2rem); margin-top: 2.2rem; }
-.shots figure:first-child { grid-column: 1 / -1; }
-.papers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+figcaption { margin-top: .6rem; color: var(--soft); }
 
-.run { position: relative; max-width: 52rem; margin-top: 1.4rem; background: var(--slope); border-radius: 10px; }
-pre { margin: 0; padding: 1.1rem 5.6rem 1.1rem 1.25rem; overflow-x: auto; font: 400 .95rem/1.75 "North Mono", ui-monospace, monospace; }
-button { position: absolute; top: .7rem; right: .7rem; padding: .35rem .8rem; border: 0; border-radius: 7px; background: #1d3d55; color: var(--snow); font: 500 .9rem "North Sans", sans-serif; cursor: pointer; }
-button:hover { background: #27506f; }
-dl { display: grid; grid-template-columns: max-content 1fr; gap: .9rem 2.2rem; max-width: 60rem; margin: 2rem 0 0; }
-dt { font-family: "North Mono", monospace; color: var(--teal); } dd { margin: 0; }
-.print { font: 400 clamp(1rem, 2.4vw, 1.5rem)/1.7 "North Mono", monospace; color: var(--ice); overflow-wrap: anywhere; }
-footer { padding: clamp(4rem, 9vw, 7rem) var(--side) 3rem; color: var(--mist); }
-@media (max-width: 42rem) { .shots, .papers { grid-template-columns: 1fr; } dl { grid-template-columns: 1fr; gap: .2rem; } dd { margin-bottom: 1.1rem; } header { justify-content: flex-end; padding-bottom: 5vh; background-position: center, 84% 50%; } }
+.run { position: relative; background: var(--pale); border-left: 3px solid var(--teal); }
+pre { margin: 0; padding: 1rem 5.5rem 1rem 1.1rem; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 .92rem/1.75 "North Mono", ui-monospace, monospace; }
+button { position: absolute; top: .6rem; right: .6rem; padding: .3rem .8rem; border: 1px solid #8699a6; border-radius: 2px; background: #fff; color: var(--ink); font: 400 .9rem "North Sans", sans-serif; cursor: pointer; }
+button:hover { background: #e3ebef; }
+code { font-family: "North Mono", monospace; font-size: .94em; }
+dl { margin: 1.8rem 0 0; }
+dl div { display: grid; grid-template-columns: 11rem 1fr; gap: .2rem 1.5rem; padding: .7rem 0; border-top: 1px solid var(--line); }
+dt { font-family: "North Mono", monospace; font-size: .94rem; } dd { margin: 0; color: var(--soft); }
+.print { font: 400 clamp(.95rem, 1.8vw, 1.25rem)/1.7 "North Mono", monospace; overflow-wrap: anywhere; margin: 0 0 1.2rem; }
+
+footer { background: var(--pale); padding: 2.5rem 0 3rem; color: var(--soft); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1.5rem; padding-bottom: 1.8rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.cols h3 { font-size: 1rem; color: var(--ink); }
+.cols ul { list-style: none; margin: .4rem 0 0; padding: 0; }
+.cols a { display: inline-block; padding: .2rem 0; }
+footer p { max-width: 90ch; font-size: .92rem; }
+footer p a { text-decoration: underline; }
+@media (max-width: 52rem) { .hero .wrap, .row > .wrap > .split { grid-template-columns: 1fr; } .top .wrap { flex-wrap: wrap; gap: 0; } .top nav { width: 100%; margin-left: -.7rem; } .top { position: static; } }
+@media (max-width: 36rem) { .shots, .papers, dl div { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<header>
-  <h1>North Linux</h1>
-  <p>A Debian 12 desktop drawn around one polar night.</p>
-  <nav aria-label="Page">
-    <ul class="menu">
-      <li><a href="#desktop" class="on">See the desktop</a></li>
-      <li><a href="#install">Add the packages</a></li>
-      <li><a href="#wallpapers">Get the wallpapers</a></li>
-      <li><a href="#key">Check the signing key</a></li>
-    </ul>
-  </nav>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="#top"><img src="img/icon.svg" width="27" height="27" alt="">North Linux</a>
+    <nav aria-label="Page">
+      <a href="#desktop">Desktop</a>
+      <a href="#install">Packages</a>
+      <a href="#builder">Builder</a>
+      <a href="#wallpapers">Wallpapers</a>
+      <a href="#key">Signing key</a>
+    </nav>
+  </div>
 </header>
-<main>
-<section id="desktop">
-  <h2>An ice moon over moving light</h2>
-  <div class="shots">
-    <figure><img src="img/desktop.jpg" width="1600" height="1000" alt="The North Linux desktop with North Linux Center open above the dock"><figcaption>North Linux Center keeps privacy, security tools and motion settings in one window.</figcaption></figure>
-    <figure><img src="img/switch.jpg" width="1600" height="1000" loading="lazy" alt="Window previews arranged along an arc"><figcaption>Alt+Tab moves your windows along an arc.</figcaption></figure>
-    <figure><img src="img/snap.jpg" width="1600" height="1000" loading="lazy" alt="A translucent sheet with diamond corners covering half of the screen"><figcaption>Drag a window to an edge and a sheet of ice shows where it will land.</figcaption></figure>
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Debian, with a night sky of its own</h1>
+      <p>North Linux is a Debian 12 system with its own look, privacy tools and security tools.</p>
+      <div class="acts"><a class="button" href="#install">Get the packages</a><a href="https://github.com/johnsonjust906-creator/north-linux">See it on GitHub</a></div>
+    </div>
+    <img src="img/desktop.jpg" width="1600" height="1000" alt="The North Linux desktop with North Linux Center open above the dock">
   </div>
 </section>
-<section id="install">
-  <h2>Add the packages</h2>
-  <div class="run"><pre><code>curl -fLO https://johnsonjust906-creator.github.io/north-linux/north-repository.deb
+<section class="band">
+  <div class="wrap">
+    <h2>Apps arrive when you open them</h2>
+    <p>Open Helium, Tor Browser, Claude or Proton VPN, or type the name of a security tool. If it is missing, North offers to install it.</p>
+  </div>
+</section>
+<section class="row first" id="desktop">
+  <div class="wrap"><div class="split">
+    <h2>The desktop</h2>
+    <div class="shots">
+      <figure><img src="img/switch.jpg" width="1600" height="1000" loading="lazy" alt="Window previews arranged along an arc"><figcaption>Alt+Tab moves your windows along an arc.</figcaption></figure>
+      <figure><img src="img/snap.jpg" width="1600" height="1000" loading="lazy" alt="A translucent sheet with diamond corners covering half of the screen"><figcaption>Drag a window to an edge and a sheet of ice shows where it will land.</figcaption></figure>
+    </div>
+  </div></div>
+</section>
+<section class="row">
+  <div class="wrap"><div class="split">
+    <h2>Private and protected</h2>
+    <div class="cards">
+      <div><h3>Blocks what comes in</h3><p>The firewall is on, and Wi-Fi uses a random address for every connection.</p></div>
+      <div><h3>Tor, one command away</h3><p><code>north tor</code> opens a terminal whose programs connect through Tor.</p></div>
+      <div><h3>Checks your files</h3><p>North Shield looks for harmful software with ClamAV and puts what it finds in quarantine.</p></div>
+      <div><h3>Asks about USB</h3><p>New USB devices stay blocked until you allow them.</p></div>
+    </div>
+  </div></div>
+</section>
+<section class="row" id="install">
+  <div class="wrap"><div class="split">
+    <h2>Add the packages</h2>
+    <div>
+      <div class="run"><pre><code>curl -fLO https://johnsonjust906-creator.github.io/north-linux/north-repository.deb
 sudo apt install ./north-repository.deb
 sudo apt update
 sudo apt install north-desktop north-usb north-hardening north-widgets north-tasks</code></pre><button type="button">Copy</button></div>
-  <dl>
-    <dt>north-desktop</dt><dd>Theme, fonts, cursors, window motion, startup animation, North Linux Center and the <code>north</code> command. Brings the next four along.</dd>
-    <dt>north-updates</dt><dd>Looks for updates in the background, tells you about them and installs them when you want or on a schedule.</dd>
-    <dt>north-shield</dt><dd>Checks files and new downloads for harmful software with ClamAV, and keeps what it finds in quarantine.</dd>
-    <dt>north-tools</dt><dd>Privacy and security tools with an explanation, a ready example and readable output.</dd>
-    <dt>north-editor</dt><dd>A small code editor with folders, tabs and colours.</dd>
-    <dt>north-usb</dt><dd>Keeps new USB devices blocked until you allow them. Uses USBGuard.</dd>
-    <dt>north-hardening</dt><dd>Stricter kernel settings and AppArmor.</dd>
-    <dt>north-widgets</dt><dd>North Watch, a desktop widget that shows which protections are on.</dd>
-    <dt>north-tasks</dt><dd>Opens the task manager with Ctrl+Shift+Esc.</dd>
-    <dt>north-repository</dt><dd>The signing key and the settings for apt and pacman.</dd>
-    <dt>north-wallpapers</dt><dd>Three still wallpapers in 4K. The only one that comes from pacman.</dd>
-  </dl>
-  <p class="quiet">Use pacman only for North's own extras. Packages made for Arch can break a Debian system.</p>
+      <dl>
+        <div><dt>north-desktop</dt><dd>Theme, fonts, cursors, window motion, startup animation, North Linux Center and the <code>north</code> command. Brings the next five along.</dd></div>
+        <div><dt>north-apps</dt><dd>Offers to install an app or security tool the first time you open it or type its name.</dd></div>
+        <div><dt>north-updates</dt><dd>Looks for updates in the background, tells you about them and installs them when you want or on a schedule.</dd></div>
+        <div><dt>north-shield</dt><dd>Checks files and new downloads for harmful software with ClamAV, and keeps what it finds in quarantine.</dd></div>
+        <div><dt>north-tools</dt><dd>Privacy and security tools with an explanation, a ready example and readable output.</dd></div>
+        <div><dt>north-editor</dt><dd>A small code editor with folders, tabs and colours.</dd></div>
+        <div><dt>north-usb</dt><dd>Keeps new USB devices blocked until you allow them. Uses USBGuard.</dd></div>
+        <div><dt>north-hardening</dt><dd>Stricter kernel settings and AppArmor.</dd></div>
+        <div><dt>north-widgets</dt><dd>North Watch, a desktop widget that shows which protections are on.</dd></div>
+        <div><dt>north-tasks</dt><dd>Opens the task manager with Ctrl+Shift+Esc.</dd></div>
+        <div><dt>north-builder</dt><dd>For changing the look: theme and icon tools, and the <code>northbuild</code> command.</dd></div>
+        <div><dt>north-repository</dt><dd>The signing key and the settings for apt and pacman.</dd></div>
+        <div><dt>north-wallpapers</dt><dd>Three still wallpapers in 4K. The only one that comes from pacman.</dd></div>
+      </dl>
+      <p>Use pacman only for North's own extras. Packages made for Arch can break a Debian system.</p>
+    </div>
+  </div></div>
 </section>
-<section id="wallpapers">
-  <h2>Three more skies</h2>
-  <div class="run"><pre><code>sudo pacman -Sy north-wallpapers</code></pre><button type="button">Copy</button></div>
-  <div class="papers">
-    <figure><img src="img/NorthDusk.jpg" width="960" height="540" loading="lazy" alt="Pink aurora over plum hills"><figcaption>Dusk</figcaption></figure>
-    <figure><img src="img/NorthDeepIce.jpg" width="960" height="540" loading="lazy" alt="Blue aurora over blue hills"><figcaption>Deep Ice</figcaption></figure>
-    <figure><img src="img/NorthMidnight.jpg" width="960" height="540" loading="lazy" alt="Faint aurora over nearly black hills"><figcaption>Midnight</figcaption></figure>
-  </div>
+<section class="row" id="builder">
+  <div class="wrap"><div class="split">
+    <h2>Build your own look</h2>
+    <div>
+      <div class="run"><pre><code>sudo apt install north-builder
+northbuild new mytheme
+northbuild use mytheme</code></pre><button type="button">Copy</button></div>
+      <dl>
+        <div><dt>northbuild new</dt><dd>Copies the North look into your own theme: colours, panels, window frames, splash and Alt+Tab.</dd></div>
+        <div><dt>northbuild use</dt><dd>Switches to a theme. <code>northbuild use north</code> brings the original back.</dd></div>
+        <div><dt>northbuild pack</dt><dd>Turns your theme into a package that other North systems can install.</dd></div>
+        <div><dt>northbuild all</dt><dd>Installs every North app, security tool and wallpaper.</dd></div>
+      </dl>
+    </div>
+  </div></div>
 </section>
-<section id="key">
-  <h2>Check the signing key</h2>
-  <p class="quiet">Every package list is signed with this key, and apt and pacman refuse anything that does not match. Compare it with the key on your computer:</p>
-  <p class="print">9968 736E E1D2 3F74 CC6E 76B3 840E A143 0FEF 1D10</p>
-  <div class="run"><pre><code>gpg --show-keys /usr/share/keyrings/north-linux.gpg</code></pre><button type="button">Copy</button></div>
-  <p><a href="north-linux.asc">Download the public key</a></p>
+<section class="row" id="wallpapers">
+  <div class="wrap"><div class="split">
+    <h2>Three more skies</h2>
+    <div>
+      <div class="run"><pre><code>sudo pacman -Sy north-wallpapers</code></pre><button type="button">Copy</button></div>
+      <div class="papers">
+        <figure><img src="img/NorthDusk.jpg" width="960" height="540" loading="lazy" alt="Pink aurora over plum hills"><figcaption>Dusk</figcaption></figure>
+        <figure><img src="img/NorthDeepIce.jpg" width="960" height="540" loading="lazy" alt="Blue aurora over blue hills"><figcaption>Deep Ice</figcaption></figure>
+        <figure><img src="img/NorthMidnight.jpg" width="960" height="540" loading="lazy" alt="Faint aurora over nearly black hills"><figcaption>Midnight</figcaption></figure>
+      </div>
+    </div>
+  </div></div>
+</section>
+<section class="row" id="key">
+  <div class="wrap"><div class="split">
+    <h2>Check the signing key</h2>
+    <div>
+      <p class="print">9968 736E E1D2 3F74 CC6E 76B3 840E A143 0FEF 1D10</p>
+      <div class="run"><pre><code>gpg --show-keys /usr/share/keyrings/north-linux.gpg</code></pre><button type="button">Copy</button></div>
+      <p>Every package list is signed with this key, and apt and pacman refuse anything that does not match. The command shows the key on your computer, so you can compare them.</p>
+      <p><a href="north-linux.asc">Download the public key</a></p>
+    </div>
+  </div></div>
 </section>
 </main>
-<footer>© 2026 CHILLY. All rights reserved, except for the parts listed in the <a href="LICENSE">licence</a>. North Linux is an independent project based on Debian. It is not made or endorsed by Debian or KDE. The fonts are under the <a href="fonts/OFL-manrope.txt">SIL Open Font License</a>.</footer>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>North Linux</h3><ul><li><a href="#desktop">Desktop</a></li><li><a href="#install">Packages</a></li><li><a href="#builder">Builder</a></li><li><a href="#wallpapers">Wallpapers</a></li></ul></div>
+      <div><h3>Project</h3><ul><li><a href="https://github.com/johnsonjust906-creator/north-linux">GitHub</a></li><li><a href="#key">Signing key</a></li></ul></div>
+      <div><h3>Licence</h3><ul><li><a href="LICENSE">All rights reserved</a></li><li><a href="THIRD-PARTY.txt">Parts under other licences</a></li><li><a href="fonts/OFL-manrope.txt">Font licence</a></li></ul></div>
+    </div>
+    <p>© 2026 CHILLY. North Linux is an independent project based on Debian. It is not made or endorsed by Debian or KDE.</p>
+  </div>
+</footer>
 <script>
-const items = [...document.querySelectorAll(".menu a")];
-const choose = item => items.forEach(a => a.classList.toggle("on", a === item));
-items.forEach(a => { a.addEventListener("focus", () => choose(a)); a.addEventListener("mouseenter", () => choose(a)); });
-addEventListener("keydown", e => {
-  const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
-  // Only while the menu fills the screen; further down the arrow keys scroll as usual.
-  if (!step || e.ctrlKey || e.altKey || e.metaKey || scrollY > innerHeight / 4) return;
-  e.preventDefault();
-  const now = items.findIndex(a => a.classList.contains("on"));
-  items[(now + step + items.length) % items.length].focus({ preventScroll: true });
-});
 document.querySelectorAll(".run button").forEach(b => b.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(b.previousElementSibling.textContent); b.textContent = "Copied"; }
   catch { getSelection().selectAllChildren(b.previousElementSibling); b.textContent = "Press Ctrl+C"; }
