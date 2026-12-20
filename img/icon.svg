@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<defs>
+ <linearGradient id="outer" gradientUnits="userSpaceOnUse" x1="150" y1="20" x2="110" y2="236"><stop stop-color="#d3fcff"/><stop offset=".4" stop-color="#60dcff"/><stop offset=".75" stop-color="#5296fa"/><stop offset="1" stop-color="#9885ff"/></linearGradient>
+ <linearGradient id="inner" gradientUnits="userSpaceOnUse" x1="150" y1="20" x2="110" y2="236"><stop stop-color="#55c8ff"/><stop offset=".5" stop-color="#3f8ef0"/><stop offset="1" stop-color="#7a68ea"/></linearGradient>
+</defs>
+<path d="M101.0 68.5L114.0 57.3L114.0 98.3zM129.0 49.2L146.0 44.2L146.0 121.2zM167.0 43.3L180.0 45.5L180.0 88.5z" fill="#a9f1ff"/>
+<path d="M127.0 50.0L114.0 57.3L114.0 98.3zM163.0 43.1L146.0 44.2L146.0 121.2zM193.0 50.0L180.0 45.5L180.0 88.5z" fill="#4fb4f6"/>
+<path d="M215.2 67.7A106 106 0 1 0 218.8 182.7A81 81 0 1 1 215.2 67.7z" fill="url(#outer)"/>
+<path d="M215.2 67.7A95 95 0 1 0 218.8 182.7A81 81 0 1 1 215.2 67.7z" fill="url(#inner)"/>
+<path d="M146 130L127 156L146 182z" fill="#72f3ec"/>
+<path d="M146 130L165 156L146 182z" fill="#54b8d5"/>
+</svg>

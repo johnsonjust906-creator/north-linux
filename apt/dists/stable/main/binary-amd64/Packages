@@ -1,0 +1,210 @@
+Package: north-desktop
+Architecture: all
+Version: 1.0.1
+Priority: optional
+Section: kde
+Maintainer: CHILLY <johnsonjust906-creator@users.noreply.github.com>
+Depends: north-repository, north-fonts, plasma-desktop, plasma-workspace, kwin-x11, konsole, plymouth, python3, python3-pyqt5, qdbus-qt5
+Recommends: north-tools, north-updates, north-editor, north-shield, torsocks, nyx, ufw
+Filename: pool/north-desktop_1.0.1_all.deb
+Size: 775316
+MD5sum: 9feb148e236e028321eb14c56da358c2
+SHA1: 20211aeb0ae24879ded801d10320cb70fff317e6
+SHA256: 1e771d92be8b60e323383f0f372de25a4da947c8eff6360fc33f413ad594f77f
+SHA512: 2e7879ab5e7641fbc99620a24508d2e342ab0d03045085af24c147a0886899a33f650b92796a9bde5ad3249422169d351cc57f3d3760814c10d5c377979c4fd7
+Description: North Linux desktop
+ The North look for Plasma (theme, fonts, cursors, KWin parts, startup
+ animation), North Linux Center and the north command.
+
+Package: north-editor
+Architecture: all
+Version: 1.0.1
+Priority: optional
+Section: editors
+Maintainer: CHILLY <johnsonjust906-creator@users.noreply.github.com>
+Depends: north-ui, python3-pyqt5.qsci
+Filename: pool/north-editor_1.0.1_all.deb
+Size: 6972
+MD5sum: febdedad5f0e934647bc92154c74d856
+SHA1: dbcdda99c574156782e233d3b8130878e24c0ff2
+SHA256: d19da31522adb772c4a6b6b7db0409cfff3efd17cff5a1e4c24b0b176fa1e6a9
+SHA512: 4658f7853b8b20c70d445c85f5f9139ee38467cfacdf6fd122256e567b37959070baa1f08d6e927b72914216fd18f4b35ab03ef36f86443f86f41b6bcbe329ea
+Description: North code editor
+ Tabs, a folder view, syntax colours, find and replace.
+
+Package: north-fonts
+Architecture: all
+Version: 1.0.1
+Priority: optional
+Section: fonts
+Maintainer: CHILLY <johnsonjust906-creator@users.noreply.github.com>
+Depends: fontconfig
+Filename: pool/north-fonts_1.0.1_all.deb
+Size: 149340
+MD5sum: 75d1ca787769754a6e7ef29f333e59bb
+SHA1: dcdaa82a4b38b0223f7a4ab97cec15765d8a7cfb
+SHA256: 8ae57d7fa7b3bb393fed7a5a7f3cf4bb65e69c5421f9dfd7844b4362d215c0a6
+SHA512: 817c33c886a17326d03dad2ef38048bcbea1d702a114a1fbaff3d192e0a673ed5efd51c7e91ddafbc664a6785701e2be03b9456190e2a15890ed81bcade096d2
+Description: North Display, North Sans and North Mono
+ The fonts of North Linux, under the SIL Open Font License.
+
+Package: north-hardening
+Architecture: all
+Version: 1.0.1
+Priority: optional
+Section: admin
+Maintainer: CHILLY <johnsonjust906-creator@users.noreply.github.com>
+Depends: apparmor, apparmor-profiles, procps
+Filename: pool/north-hardening_1.0.1_all.deb
+Size: 2316
+MD5sum: a7d7386f51d52798de630ddbfb0696e2
+SHA1: 9658c46bcac35b5fa85074b26d6df7bfd67d5e37
+SHA256: 976a2e0b05eae454911f7689d31002d345a0369a1de749178b512c8a7e60784e
+SHA512: af126fafc33582713bd871f2819a6aad674e2aad2225a16229b945e6269a2c3aea0db84b60fd12db93b72e4647dd8aa6dd6678603479f1615be6f44fc35ed26d
+Description: Extra layers of security for North Linux
+ Stricter kernel settings, AppArmor and no rarely used network protocols.
+
+Package: north-release
+Architecture: all
+Version: 1.0.1
+Priority: optional
+Section: admin
+Maintainer: CHILLY <johnsonjust906-creator@users.noreply.github.com>
+Depends: north-repository
+Filename: pool/north-release_1.0.1_all.deb
+Size: 2024
+MD5sum: 1d81e3e37f93794c0079a4d68ba84382
+SHA1: 38bac31311ef6f981d4616c679f8ba5469ddb324
+SHA256: eed2c20719ca78cb6d8e535c3343d246145790a2a31e3b6993effa1fda03255e
+SHA512: 76960ee5b802a0b601f58eaca90b15be7bf6ce333d7291efda608ef2857c1858900722d7c365857651fbb838b0d7306f1260fd90c4c8000d9336e920832fea03
+Description: North Linux version and licence
+
+Package: north-repository
+Architecture: all
+Version: 1.0.1
+Priority: optional
+Section: admin
+Maintainer: CHILLY <johnsonjust906-creator@users.noreply.github.com>
+Depends: gpg, gpg-agent, pacman-package-manager
+Filename: pool/north-repository_1.0.1_all.deb
+Size: 2728
+MD5sum: 8d500d1524cf89f536284f921a1ffa87
+SHA1: e140db4fe5e11b4381d4b58bceda9c7753c641f1
+SHA256: eda9e26f8795617ec7f24661c07b3550f3937983c82bd4fb0323463b1a033555
+SHA512: b62448f23d9de7bf3aa9fa1ce0b9eae4d93db598a5cd6e585bd6c3635021fb199270fde7e2fa75b3911f91beda76240a2ae895e1ab9160f092af7ae8ef4d30a0
+Description: North Linux package repositories for apt and pacman
+ Signing key and settings that let apt and pacman install and update North
+ packages.
+
+Package: north-shield
+Architecture: all
+Version: 1.0.1
+Priority: optional
+Section: admin
+Maintainer: CHILLY <johnsonjust906-creator@users.noreply.github.com>
+Depends: north-ui, clamav, clamav-freshclam, pkexec, libnotify-bin
+Filename: pool/north-shield_1.0.1_all.deb
+Size: 6824
+MD5sum: 43c7985a0e03e8035b4355c76f5db263
+SHA1: fdc85ab8d931e70d5289b1e00f126e986b9b1401
+SHA256: 1b28fc08e88192d6662f7af8c558dcd2a51510608f88113259d76a7aac90ca80
+SHA512: 961eab39e922629c1da5fc9722b2e9b0e9d299192360ca2e1904676ec7725bcb5bc593e1e173b3bd1e2b423343625e11b0624014e20eec8c1f4997cc713407f4
+Description: North Shield, protection against harmful files
+ Checks files and new downloads with the ClamAV engine, keeps harmful files in
+ quarantine and shows which layers of protection are on.
+
+Package: north-tasks
+Architecture: all
+Version: 1.0.1
+Priority: optional
+Section: kde
+Maintainer: CHILLY <johnsonjust906-creator@users.noreply.github.com>
+Depends: plasma-systemmonitor
+Filename: pool/north-tasks_1.0.1_all.deb
+Size: 2204
+MD5sum: 43592bc74e625d4122b3f553b018e706
+SHA1: 1daede471cf4aafaa56d4732dc734fb3336a26bb
+SHA256: 088e87ec623a8ef3d246b66c806954e54e1934a7a257c535b71e8b5666995750
+SHA512: dde7cfd2e4c95d87fab6c5efc71b8b417f9d3b5b8a8588e6187857d65cde21b9f027a06a69f1a3313cc9aca8094c3b5b880a684283f0dd9a2bcf75fa0977f7b3
+Description: Task manager on Ctrl+Shift+Esc
+ Opens the Plasma System Monitor.
+
+Package: north-tools
+Architecture: all
+Version: 1.0.1
+Priority: optional
+Section: admin
+Maintainer: CHILLY <johnsonjust906-creator@users.noreply.github.com>
+Depends: north-ui, north-desktop, konsole, pkexec
+Filename: pool/north-tools_1.0.1_all.deb
+Size: 6236
+MD5sum: afad9d77c7ed70229fb3a215288f1eae
+SHA1: d17f2fbfbeff9287ef7d2a4c317e7dee1b237d2c
+SHA256: 4cec6671028c97289f09747afd4f3c6d0a6f8a5e6c3cf529d27cbdf8ac8e71f5
+SHA512: 13c3b45061a05b14509d8a90f77d18584359cc1b0fd8f46d372bbaa276b88971cad4334b6decd86cfc64dfcc7d6efe967986bd11854596f4559358641bc2de66
+Description: North Tools, the privacy and security tools with explanations
+ Says what each tool does, runs it with an example and shows its output as text.
+
+Package: north-ui
+Architecture: all
+Version: 1.0.1
+Priority: optional
+Section: python
+Maintainer: CHILLY <johnsonjust906-creator@users.noreply.github.com>
+Depends: python3, python3-pyqt5, north-fonts
+Filename: pool/north-ui_1.0.1_all.deb
+Size: 2188
+MD5sum: 9b454aa87a909a60484e61b19a788170
+SHA1: 5962bb78bb27c8a3ff9d45e9db5233c1495e3cc4
+SHA256: 60d2af39eeb9ccb28723a32df27937c8fd43551405afe134ebd30945b6ad9885
+SHA512: 544cda96996238eb252544104e3af1a9f1b0b4f7089370d2d181af4da3c9457af4e081543d0bdce643a3593fdba795681d436fd6747d5e10a2b02d870182ceb6
+Description: Shared look of the North apps
+
+Package: north-updates
+Architecture: all
+Version: 1.0.1
+Priority: optional
+Section: admin
+Maintainer: CHILLY <johnsonjust906-creator@users.noreply.github.com>
+Depends: north-ui, pkexec, libnotify-bin, north-repository
+Filename: pool/north-updates_1.0.1_all.deb
+Size: 7660
+MD5sum: 2275165ec72dffbecc5c24c6947880ef
+SHA1: 7806b4bf8fb88501dc9dc13d766b81acd9e4f83c
+SHA256: 246cbe81683e5cf41b4d3a95533aa3b2f350f6e7e16558bc4deaec841aac1786
+SHA512: 0d306f45434e04528f619bf539194f30e5810dfc8d01e16b2493634ec8728bca0330e55393daf4b269226d1d06b94be590cdfbd73765799c61c3d3b16ac14819
+Description: North Updates
+ Looks for updates in the background, tells you about them and installs them
+ when you want or on a schedule.
+
+Package: north-usb
+Architecture: all
+Version: 1.0.1
+Priority: optional
+Section: admin
+Maintainer: CHILLY <johnsonjust906-creator@users.noreply.github.com>
+Depends: north-ui, usbguard
+Filename: pool/north-usb_1.0.1_all.deb
+Size: 4892
+MD5sum: 3c303723d8d1a2023ef194e7979949e7
+SHA1: 4ed2a5de7348874d05316334d929b560de8fe9a7
+SHA256: 4c7cd5c30810140a169223b6cbe3ca6f73eedaf8706ffac1fb9a3f9c14cd6d13
+SHA512: fe4d86b581bfebd8f0282482412a49b7afe94d0b59e8c6bda9b223faff8e97cb4303a1eeab3ba46378e143da3322f7494f2555e3eb7f0bc6b9f1a32cd1887909
+Description: North USB protection
+ New USB devices stay blocked until you allow them. Uses USBGuard.
+
+Package: north-widgets
+Architecture: all
+Version: 1.0.1
+Priority: optional
+Section: kde
+Maintainer: CHILLY <johnsonjust906-creator@users.noreply.github.com>
+Depends: north-desktop, plasma-workspace
+Filename: pool/north-widgets_1.0.1_all.deb
+Size: 2820
+MD5sum: 5aa6cbf0284fd3dca4110b4c6428bd2d
+SHA1: 9aab47883dfe80e56cd1f6fcd64f95efc6cdbc56
+SHA256: f25affbdea7ba035290bf6247fa57eef1c25a6428a116d021614a1a3f5e75327
+SHA512: 94f350ce9b39dbc44ca7ed9f4433b25c7b3f45f233ec8e6aa7fc660785b16ad7b36bddd7e84ec88bf9eea00e1acabc7a1afb808f188fd2a0c6c631e371e966aa
+Description: North widgets for the Plasma desktop
+
